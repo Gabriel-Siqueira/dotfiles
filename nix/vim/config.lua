@@ -6,7 +6,7 @@ local switch_spell_lang = function()
 	local new_language = string.gsub(vim.g.myLangList[vim.g.myLang], "_", "-")
 	local clients = vim.lsp.get_active_clients()
 	for _, client in ipairs(clients) do
-		if client.name == "ltex" then
+		if client.name == "ltex_plus" then
 			client.config.settings.ltex.language = new_language
 		end
 	end
