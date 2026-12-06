@@ -703,6 +703,37 @@ in
         "systemsettings.desktop"."_launch" = "Tools";
         "yakuake"."toggle-window-state" = "Meta+T";
       };
+      window-rules = [
+        {
+          description = "Firefox in all activities";
+          match.window-class = {
+            value = "firefox";
+            type = "substring";
+          };
+          apply.activity = {
+            value = "00000000-0000-0000-0000-000000000000";
+            apply = "force";
+          };
+        }
+        {
+          # On Wayland Yakuake can't put itself on all desktops; KWin has to.
+          description = "Yakuake on all desktops and activities";
+          match.window-class = {
+            value = "yakuake";
+            type = "substring";
+          };
+          apply = {
+            desktops = {
+              value = "";
+              apply = "force";
+            };
+            activity = {
+              value = "00000000-0000-0000-0000-000000000000";
+              apply = "force";
+            };
+          };
+        }
+      ];
       configFile = {
         "kactivitymanagerdrc"."activities"."21001635-79a1-4b14-84d4-144a95ac249f".value = "G";
         "kactivitymanagerdrc"."activities"."a4a61117-3acf-49d3-adb6-a9e3fc329ce4".value = "L";
@@ -733,20 +764,6 @@ in
         "kwinrc"."NightColor"."Active".value = true;
         "kwinrc"."Plugins"."magnifierEnabled".value = true;
         "kwinrc"."Plugins"."zoomEnabled".value = false;
-        "kwinrulesrc"."1"."Description".value = "Firefox in all activities";
-        "kwinrulesrc"."1"."activity".value = "00000000-0000-0000-0000-000000000000";
-        "kwinrulesrc"."1"."activityrule".value = 2;
-        "kwinrulesrc"."1"."wmclass".value = "firefox";
-        "kwinrulesrc"."1"."wmclassmatch".value = 2;
-        "kwinrulesrc"."General"."count".value = 1;
-        "kwinrulesrc"."General"."rules".value = 1;
-        "kwinrulesrc"."fbfd0f9c-d44c-4e3a-b00e-0365005b9463"."Description".value =
-          "Firefox in all activities";
-        "kwinrulesrc"."fbfd0f9c-d44c-4e3a-b00e-0365005b9463"."activity".value =
-          "00000000-0000-0000-0000-000000000000";
-        "kwinrulesrc"."fbfd0f9c-d44c-4e3a-b00e-0365005b9463"."activityrule".value = 3;
-        "kwinrulesrc"."fbfd0f9c-d44c-4e3a-b00e-0365005b9463"."wmclass".value = "Firefox";
-        "kwinrulesrc"."fbfd0f9c-d44c-4e3a-b00e-0365005b9463"."wmclassmatch".value = 2;
         "plasma-localerc"."Formats"."LANG".value = "en_US.UTF-8";
         "plasmarc"."Wallpapers"."usersWallpapers".value =
           "/home/gabriel/Dropbox/Backup/pc/mywallpaper/purple_circle.jpg,/home/gabriel/Dropbox/Backup/pc/mywallpaper/red_circle.jpg,/home/gabriel/Dropbox/Backup/pc/mywallpaper/yellow_circle.jpg,/home/gabriel/Dropbox/Backup/pc/mywallpaper/blue_circle.jpg";
