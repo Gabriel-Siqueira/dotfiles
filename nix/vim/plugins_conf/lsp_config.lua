@@ -16,7 +16,7 @@ vim.g.lsplist = {
     -- 'agda_ls',
     'ccls',
     'hls',
-    'ltex',
+    'ltex_plus',
     'lua_ls',
     'nil_ls',
     'pyright',
@@ -33,7 +33,7 @@ vim.lsp.config["hls"] = {
     formattingProvider = "ourmolu",
     plugin = { ormolu = { config = { external = true, }, }, },
 }
-vim.lsp.config["ltex"] = {
+vim.lsp.config["ltex_plus"] = {
     settings = {
         ltex = {
             language = "auto",
