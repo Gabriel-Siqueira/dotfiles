@@ -8,6 +8,7 @@ require("obsidian").setup({
   notes_subdir = "Zettelkasten/Notes",
   legacy_commands = false,
   frontmatter = { enable = false },
+  ui = { enable = false },
   config = {
     templates = {
       subdir = "Zettelkasten/Templates",

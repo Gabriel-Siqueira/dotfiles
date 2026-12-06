@@ -182,6 +182,7 @@ in
         # Misc command line tools
         biber
         claude-code
+        codex
         ffmpeg
         fzf
         ghostscript
@@ -206,6 +207,7 @@ in
         gcc
         cmake
         git-filter-repo
+        git-lfs
         gnumake
         go
         jdk
@@ -224,7 +226,7 @@ in
 
         # Language Servers
         ccls # C/C++
-        ltex-ls # Latex (grammar)
+        ltex-ls-plus # Latex (grammar)
         lua-language-server # lua
         pyright # python (general language server)
         ruff # python (linting)
@@ -390,6 +392,22 @@ in
           type = "lua";
           config = ''
             ${builtins.readFile (./vim/plugins_conf/obsidian.lua)}
+          '';
+        }
+
+        {
+          # Renderiza markdown no buffer (títulos, checkboxes, tabelas)
+          plugin = render-markdown-nvim;
+          type = "lua";
+          config = ''
+            require("render-markdown").setup({
+              file_types = { "markdown" },
+              checkbox = {
+                custom = {
+                  ignored = { raw = "[I]", rendered = "󰜺 ", highlight = "RenderMarkdownWarn" },
+                },
+              },
+            })
           '';
         }
 
