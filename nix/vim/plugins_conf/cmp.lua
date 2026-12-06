@@ -79,10 +79,4 @@ cmp.setup.cmdline(':', {
 -- Set up lspconfig.
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
-if vim.g.lsplist ~= nil then
-    for i, v in ipairs(vim.g.lsplist) do
-        require('lspconfig')[v].setup {
-            capabilities = capabilities
-        }
-    end
-end
+vim.lsp.config('*', { capabilities = capabilities })
