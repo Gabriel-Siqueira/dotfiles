@@ -2,19 +2,20 @@ require("obsidian").setup({
   workspaces = {
     {
       name = "main",
-      path = "$MY_OBSIDIAN",
+      path = vim.env.MY_OBSIDIAN,
     },
   },
   notes_subdir = "Zettelkasten/Notes",
   legacy_commands = false,
   frontmatter = { enable = false },
   ui = { enable = false },
-  config = {
-    templates = {
-      subdir = "Zettelkasten/Templates",
-      date_format = "%Y-%m-%d",
-      time_format = "%H:%M",
-    },
+  templates = {
+    folder = "Zettelkasten/Templates",
+    date_format = "YYYY-MM-DD",
+    time_format = "HH:mm",
+  },
+  attachments = {
+    folder = "Zettelkasten/Files",
   },
 })
 
